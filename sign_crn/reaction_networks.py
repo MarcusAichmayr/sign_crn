@@ -538,11 +538,11 @@ class ReactionNetwork(SageObject):
         [    0     0     1    -1     0     0]
         [    0     0     0     0     1    -1]
         sage: rn.stoichiometric_matrix_as_kernel
-        [1 0 1 1 1]
-        [0 1 1 1 0]
+        [ 0  1  1  1  0]
+        [ 1 -1  0  0  1]
         sage: rn.kinetic_order_matrix_as_kernel
-        [    1     0     a a - c     1]
         [    0     1     b     b     0]
+        [    1     0     a a - c     1]
 
     We check some conditions for our network::
 
