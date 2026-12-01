@@ -669,10 +669,29 @@ class ReactionNetwork(SageObject):
             self.add_reaction(*reaction)
 
     def add_reaction(self, start: int, end: int) -> None:
-        r"""Add reaction to reaction network."""
+        r"""
+        Add reaction to reaction network.
+
+        Vertices without a complex get the zero complex.
+
+        EXAMPLES::
+
+            sage: from sign_crn import *
+            sage: species("A")
+            A
+            sage: rn = ReactionNetwork()
+            sage: rn.add_complex(0, A)
+            sage: rn.add_reactions([(0, 1), (1, 0)])
+            sage: rn
+            Reaction network with 2 complexes, 2 reactions and 1 species.
+            sage: rn.complexes_stoichiometric
+            {0: A, 1: 0}
+            sage: rn.stoichiometric_matrix
+            [-1  1]
+        """
         for vertex in (start, end):
             if vertex not in self.complexes_stoichiometric:
-                self.add_complex(vertex, 0)
+                self.add_complex(vertex, Complex({}))
         self.graph.add_edge(start, end)
         self._update_needed = True
 
