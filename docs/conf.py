@@ -178,7 +178,7 @@ man_pages = [
 #  dir menu entry, description, category)
 texinfo_documents = [
     (master_doc, 'sign_crn', u'sign_crn Documentation',
-     author, 'sign_crn', 'One line description of project.',
+     author, 'sign_crn', 'SageMath package for (chemical) reaction networks using sign vector conditions',
      'Miscellaneous'),
 ]
 

@@ -1,4 +1,4 @@
-.PHONY: install
+.PHONY: install test doc doc-pdf
 
 install:
 	sage -pip install --upgrade .
