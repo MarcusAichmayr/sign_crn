@@ -251,6 +251,21 @@ def closure_condition(matrix1: Matrix, matrix2: Matrix) -> bool | list[set]:
 
         The matrices need to have maximal rank and the same dimensions.
         Otherwise, a ``ValueError`` is raised.
+
+    TESTS:
+
+    A zero minor of the second matrix violates the condition
+    only if the corresponding minor of the first matrix is nonzero::
+
+        sage: from sign_crn import *
+        sage: var("c")
+        c
+        sage: closure_condition(matrix([[c, 1]]), matrix([[0, 1]]))
+        [{c == 0}]
+        sage: closure_condition(matrix([[0, 1]]), matrix([[0, 1]]))
+        True
+        sage: closure_condition(matrix([[1, 1]]), matrix([[0, 1]]))
+        False
     """
     positive_found = False
     negative_found = False
@@ -261,7 +276,12 @@ def closure_condition(matrix1: Matrix, matrix2: Matrix) -> bool | list[set]:
             continue
         minor2 = matrix2.matrix_from_columns(indices).det()
         if not minor2:
-            return False
+            if is_constant(minor1):
+                return False
+            # minor1 depends on variables and can be zero,
+            # so record the pair: the condition then requires minor1 == 0
+            symbolic_pairs.add((minor1, minor1 * minor2))
+            continue
         product = minor1 * minor2
         if not is_constant(product):
             symbolic_pairs.add((minor1, product))
