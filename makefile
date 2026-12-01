@@ -1,10 +1,10 @@
 .PHONY: install test doc doc-pdf
 
 install:
-	sage -pip install --upgrade .
+	python3 -m pip install --upgrade .
 
 test:
-	PYTHONPATH=. sage -t sign_crn/
+	PYTHONPATH=. python3 -m sage.doctest sign_crn/
 
 doc:
 	cd docs && make html

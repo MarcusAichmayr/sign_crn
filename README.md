@@ -23,10 +23,10 @@ The following packages are required:
 
 ### Install from GitHub (recommended)
 
-To download and install the latest development version on a system where Sage
-was built from source or installed from official packages, run
+To install the latest development version, activate the environment of your
+Sage installation (for example with `conda activate sage`) and run:
 
-    sage -pip install git+https://github.com/MarcusAichmayr/sign_crn.git
+    pip install git+https://github.com/MarcusAichmayr/sign_crn.git
 
 ### Install from PyPI (recommended)
 
