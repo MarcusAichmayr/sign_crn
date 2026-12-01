@@ -445,10 +445,14 @@ class ReactionNetwork(SageObject):
         True
         sage: rn(a=2, b=1).has_robust_cbe()
         True
-        sage: rn.has_robust_cbe()
+        sage: rn.has_robust_cbe() # random order
         [{a > 0, b > 0}]
-        sage: rn.has_at_most_one_cbe()
+        sage: rn.has_robust_cbe() == [{a > 0, b > 0}]
+        True
+        sage: rn.has_at_most_one_cbe() # random order
         [{a >= 0, b >= 0}]
+        sage: rn.has_at_most_one_cbe() == [{a >= 0, b >= 0}]
+        True
 
     To extend our network, we add further complexes and reactions::
 
