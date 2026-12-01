@@ -59,7 +59,7 @@ Thus, there are four possibilities to set the variables:
 From the first two sets of conditions, we see that the closure condition is satisfied
 if :math:`c` is zero and :math:`b` is nonzero.
 The closure condition is also satisfied if :math:`a` and :math:`b` are negative and :math:`c` is positive
-or if :math:`a` and :math:`b` are positive and :math:`c` is negative.
+or if :math:`a` and :math:`c` are negative and :math:`b` is positive.
 
 Uniqueness
 ----------
