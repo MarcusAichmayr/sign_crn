@@ -12,45 +12,54 @@ Distributed under the terms of the GNU General Public License (GPL, see the LICE
 
 ## Requirements
 
-Sage 10.0 or later is recommended.
+SageMath 10.0 or later, or passagemath (see below).
 
-The following packages are required:
+The following packages are required; pip installs them automatically:
 * [elementary_vectors](https://github.com/MarcusAichmayr/elementary_vectors)
 * [sign_vectors](https://github.com/MarcusAichmayr/sign_vectors)
 * [certlin](https://github.com/MarcusAichmayr/certlin)
 
 ## Installation
 
-### Install from GitHub (recommended)
+### In SageMath (recommended)
 
-To install the latest development version, activate the environment of your
-Sage installation (for example with `conda activate sage`) and run:
-
-    pip install git+https://github.com/MarcusAichmayr/sign_crn.git
-
-### Install from PyPI (recommended)
-
-To install the package for Python directly, run:
+Activate the environment of your Sage installation (for example with `conda activate sage`) and run:
 
     pip install sign-crn
 
-### Local install from source
+For the latest development version from GitHub, run instead:
+
+    pip install git+https://github.com/MarcusAichmayr/sign_crn.git
+
+### Without SageMath
+
+The package also runs on [passagemath](https://passagemath.org), the parts of SageMath that pip can install.
+In a new virtual environment, run:
+
+    python3 -m venv venv
+    . venv/bin/activate
+    pip install "sign-crn[passagemath]"
+
+With Python 3.13 or later, pip compiles one of passagemath's dependencies (`memory_allocator`),
+which needs a C compiler and the Python header files. With Python 3.12, everything comes ready-made.
+
+Then start `sage` and import passagemath before the package:
+
+    from passagemath_symbolics import *
+    from sign_crn import *
+
+### From source
 
 Download the source from the git repository:
 
     git clone https://github.com/MarcusAichmayr/sign_crn.git
 
-Change to the root directory of the repository and run:
+Change to the root directory of the repository.
+With SageMath, activate the environment of your Sage installation and run:
 
     make install
 
-### Local install from source (no Sage installation required)
-
-Download the source from the git repository:
-
-    git clone https://github.com/MarcusAichmayr/sign_crn.git
-
-Change to the root directory of the repository and run:
+Without SageMath, run:
 
     python3 -m venv venv
     . venv/bin/activate
