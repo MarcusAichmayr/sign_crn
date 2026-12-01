@@ -245,11 +245,9 @@ def closure_minors_utility(pairs, positive_only: bool = False, negative_only: bo
          {-b > 0, a == 0, c > 0},
          {-b < 0, a == 0, c < 0},
          {-b > 0, a != 0, c > 0, -a*c > 0},
-         {-b < 0, a != 0, c < 0, -a*c < 0},
-         {-a*c > 0, c > 0, -b > 0},
-         {-a*c < 0, c < 0, -b < 0}]]
+         {-b < 0, a != 0, c < 0, -a*c < 0}]
         sage: len(_)
-        8
+        6
 
     ::
 
@@ -274,6 +272,8 @@ def closure_minors_utility(pairs, positive_only: bool = False, negative_only: bo
             if not is_constant(minor) and not minor in non_zero_expressions:
                 yield from recursive(pairs, zero_expressions.union([minor]), non_zero_expressions)
                 yield from recursive(pairs, zero_expressions, non_zero_expressions.union([minor]))
+                # the two calls cover both cases for this minor and handle the remaining minors
+                return
 
         products = set(
             sign_or_symbolic(
