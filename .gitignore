@@ -1,8 +1,12 @@
 __pycache__/
 *.egg-info/
-.eggs/
 build/
 dist/
 generated/
 
+venv/
+.tox/
+
 .vscode/
+
+*.sage.py
