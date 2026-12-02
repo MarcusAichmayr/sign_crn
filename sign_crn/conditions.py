@@ -231,7 +231,8 @@ from .utility import (
     non_negative_circuits_from_matrix,
     non_negative_cocircuits_from_matrix,
     equal_entries_lists,
-    vector_from_sign_vector
+    vector_from_sign_vector,
+    rational_matrix_if_possible
 )
 
 
@@ -267,6 +268,8 @@ def closure_condition(matrix1: Matrix, matrix2: Matrix) -> bool | list[set]:
         sage: closure_condition(matrix([[1, 1]]), matrix([[0, 1]]))
         False
     """
+    matrix1 = rational_matrix_if_possible(matrix1)
+    matrix2 = rational_matrix_if_possible(matrix2)
     positive_found = False
     negative_found = False
     symbolic_pairs = set()
@@ -313,6 +316,8 @@ def closure_condition_sign_vectors(matrix1: Matrix, matrix2: Matrix) -> bool:
         This implementation is inefficient and should not be used for large examples.
         Instead, use :func:`~closure_condition`.
     """
+    matrix1 = rational_matrix_if_possible(matrix1)
+    matrix2 = rational_matrix_if_possible(matrix2)
     topes = OrientedMatroid(matrix2).topes()
     for covector in OrientedMatroid(matrix1).topes():
         if not any(covector <= tope for tope in topes):
@@ -364,6 +369,8 @@ def uniqueness_condition(matrix1: Matrix, matrix2: Matrix) -> bool | list[set]:
         sage: len(_), len(_[0])
         (2, 2)
     """
+    matrix1 = rational_matrix_if_possible(matrix1)
+    matrix2 = rational_matrix_if_possible(matrix2)
     positive_product_found = False
     negative_product_found = False
     symbolic_expressions = set()
@@ -441,6 +448,8 @@ def uniqueness_condition_sign_vectors(matrix1: Matrix, matrix2: Matrix) -> bool:
         sage: uniqueness_condition_sign_vectors(A, A)
         True
     """
+    matrix1 = rational_matrix_if_possible(matrix1)
+    matrix2 = rational_matrix_if_possible(matrix2)
     covectors = OrientedMatroid(matrix1).covectors()
     counter = 0
     for covector in OrientedMatroid(matrix2).vectors():
@@ -457,6 +466,8 @@ def face_condition(kernel_matrix1: Matrix, kernel_matrix2: Matrix) -> bool:
 
     This condition is about nonnegative cocircuits covering other nonnegative cocircuits.
     """
+    kernel_matrix1 = rational_matrix_if_possible(kernel_matrix1)
+    kernel_matrix2 = rational_matrix_if_possible(kernel_matrix2)
     non_negative_cocircuits = non_negative_cocircuits_from_matrix(kernel_matrix1)
 
     for cocircuit1 in non_negative_cocircuits_from_matrix(kernel_matrix2):
@@ -513,6 +524,8 @@ def nondegeneracy_condition(kernel_matrix1: Matrix, kernel_matrix2: Matrix, cert
     corresponding to ``(--++)`` can be fully covered by covectors.
     However, this vector would not satisfy the condition on the support.
     """
+    kernel_matrix1 = rational_matrix_if_possible(kernel_matrix1)
+    kernel_matrix2 = rational_matrix_if_possible(kernel_matrix2)
     non_negative_cocircuits = non_negative_circuits_from_matrix(kernel_matrix1)
 
     if not non_negative_cocircuits:
@@ -760,8 +773,8 @@ class ConditionsCRN(SageObject):
         The kernel matrices are the right kernel matrices of the stoichiometric matrix and the kinetic order matrix.
         """
         obj = ConditionsCRN()
-        obj._stoichiometric_kernel_matrix = stoichiometric_kernel_matrix
-        obj._kinetic_order_kernel_matrix = kinetic_order_kernel_matrix
+        obj._stoichiometric_kernel_matrix = rational_matrix_if_possible(stoichiometric_kernel_matrix)
+        obj._kinetic_order_kernel_matrix = rational_matrix_if_possible(kinetic_order_kernel_matrix)
         return obj
 
     @staticmethod
@@ -770,6 +783,8 @@ class ConditionsCRN(SageObject):
         Construct the object from the stoichiometric matrix and the kinetic order matrix.
         """
         obj = ConditionsCRN()
+        reduced_stoichiometric_matrix = rational_matrix_if_possible(reduced_stoichiometric_matrix)
+        reduced_kinetic_order_matrix = rational_matrix_if_possible(reduced_kinetic_order_matrix)
         obj._reduced_stoichiometric_matrix = reduced_stoichiometric_matrix.matrix_from_rows(reduced_stoichiometric_matrix.pivot_rows())
         obj._reduced_kinetic_order_matrix = reduced_kinetic_order_matrix.matrix_from_rows(reduced_kinetic_order_matrix.pivot_rows())
         return obj

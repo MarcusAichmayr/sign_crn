@@ -19,6 +19,8 @@ from sage.misc.mrange import cartesian_product_iterator
 from sage.modules.free_module_element import vector, zero_vector
 from sage.rings.integer_ring import ZZ
 from sage.rings.infinity import minus_infinity, Infinity
+from sage.rings.rational_field import QQ
+from sage.symbolic.ring import SR
 
 from elementary_vectors import CircuitEnumerator
 from elementary_vectors.utility import is_constant
@@ -328,6 +330,36 @@ def remove_duplicates(iterable):
         seen.add(marker)
         result.append(item)
     return result
+
+
+def rational_matrix_if_possible(matrix: Matrix) -> Matrix:
+    r"""
+    Return a symbolic matrix with rational entries as a matrix over the rational numbers.
+
+    Other matrices are returned unchanged.
+    Computations such as determinants are much faster over the rational numbers.
+
+    EXAMPLES::
+
+        sage: from sign_crn.utility import rational_matrix_if_possible
+        sage: var("a")
+        a
+        sage: M = matrix([[1, a], [0, 1]])
+        sage: rational_matrix_if_possible(M(a=1/2)).base_ring()
+        Rational Field
+        sage: rational_matrix_if_possible(M).base_ring()
+        Symbolic Ring
+        sage: rational_matrix_if_possible(matrix([[1, sqrt(2)]])).base_ring()
+        Symbolic Ring
+        sage: rational_matrix_if_possible(matrix([[1, 2]])).base_ring()
+        Integer Ring
+    """
+    if matrix.base_ring() is SR:
+        try:
+            return matrix.change_ring(QQ)
+        except (TypeError, ValueError):
+            pass
+    return matrix
 
 
 def equal_entries_lists(length: int, indices: list[int]) -> list[list[int]]:
