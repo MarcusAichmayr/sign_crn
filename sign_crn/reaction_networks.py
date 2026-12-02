@@ -642,7 +642,7 @@ class ReactionNetwork(SageObject):
         A (chemical) reaction network with (generalized) mass-action kinetics.
         """
         self._update_needed: bool = True
-        self._rate_constant_variable: var = var("k")
+        self._rate_constant_variable: var = SR.var("k")
 
         self.graph: DiGraph = DiGraph()
         self.complexes_stoichiometric: Dict[int, Complex] = {}
@@ -849,7 +849,7 @@ class ReactionNetwork(SageObject):
             ()
         """
         self._update()
-        x = vector(SR, [var(f"x_{s}", latex_name=f"x_{{{s}}}") for s in self.species])
+        x = vector(SR, [SR.var(f"x_{s}", latex_name=f"x_{{{s}}}") for s in self.species])
         return (
             self._matrix_of_complexes_stoichiometric.T * self.laplacian_matrix() * vector(SR, [
                 prod(xi ** yi for xi, yi in zip(x, y))
@@ -862,7 +862,7 @@ class ReactionNetwork(SageObject):
         return tuple(self._rate_constant(*edge) for edge in self.reactions)
 
     def _rate_constant(self, start: int, end: int) -> var:
-        return var(
+        return SR.var(
             f"{self._rate_constant_variable}_{start}_{end}",
             latex_name=f"{latex(self._rate_constant_variable)}_{{{start}, {end}}}"
         )
