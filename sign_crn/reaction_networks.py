@@ -939,7 +939,7 @@ class ReactionNetwork(SageObject):
             kinetic_orders: bool = True,
             layout: str = "spring",
             edge_labels: bool = False,
-            vertex_colors: Union[str, List[str]] = "white",
+            vertex_colors: Union[str, Dict[str, list]] = "white",
             vertex_size: int = 6000,
             **kwargs
         ):
@@ -960,9 +960,10 @@ class ReactionNetwork(SageObject):
           "circular" and "spring".
         - ``edge_labels`` (bool, default: False):
           If True, displays the rate constants as labels on the edges.
-        - ``vertex_colors`` (str or list, default: "white"):
+        - ``vertex_colors`` (str or dict, default: "white"):
           Specifies the color of the vertices. Can be a single color or a
-          list of colors corresponding to each vertex.
+          dictionary that maps colors to lists of vertices.
+          Vertices missing in the dictionary get the default color of Sage.
         - ``vertex_size`` (int, default: 6000):
           Specifies the size of the vertices in the plot.
         - ``**kwargs``:
@@ -994,6 +995,8 @@ class ReactionNetwork(SageObject):
             sage: rn.plot(vertex_size=3000)
             Graphics object consisting of 6 graphics primitives
             sage: rn.plot(layout="circular")
+            Graphics object consisting of 6 graphics primitives
+            sage: rn.plot(vertex_colors={"lightblue": [0], "lightgreen": [1]})
             Graphics object consisting of 6 graphics primitives
         """
         if edge_labels:
