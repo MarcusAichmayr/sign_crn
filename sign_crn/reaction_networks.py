@@ -606,10 +606,6 @@ class ReactionNetwork(SageObject):
     def __init__(self) -> None:
         r"""
         A (chemical) reaction network with (generalized) mass-action kinetics.
-
-        INPUT:
-
-        - ``species`` -- a list of species.
         """
         self._update_needed: bool = True
         self._rate_constant_variable: var = var("k")
@@ -738,7 +734,7 @@ class ReactionNetwork(SageObject):
         r"""
         Return the stoichiometric matrix where the columns correspond to the reactions.
 
-        Each columns stands for a reaction, and each row stands for a species.
+        Each column stands for a reaction, and each row stands for a species.
         """
         return self._get("_stoichiometric_matrix").T
 
@@ -747,7 +743,7 @@ class ReactionNetwork(SageObject):
         r"""
         Return the kinetic-order matrix where the columns correspond to the reactions.
 
-        Each columns stands for a reaction, and each row stands for a species.
+        Each column stands for a reaction, and each row stands for a species.
         """
         return self._get("_kinetic_order_matrix").T
 
@@ -896,7 +892,7 @@ class ReactionNetwork(SageObject):
             vertex_colors: Union[str, List[str]] = "white",
             vertex_size: int = 6000,
             **kwargs
-        ) -> None:
+        ):
         r"""
         Plot the reaction network.
 
@@ -906,7 +902,7 @@ class ReactionNetwork(SageObject):
 
         INPUT:
 
-        - ``kinetic_order`` (bool, default: True):
+        - ``kinetic_orders`` (bool, default: True):
           If True, displays both stoichiometric and kinetic-order complexes
           for each vertex. If False, only stoichiometric complexes are shown.
         - ``layout`` (str, default: "spring"):
