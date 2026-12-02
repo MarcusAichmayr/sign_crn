@@ -348,8 +348,10 @@ def rational_matrix_if_possible(matrix: Matrix) -> Matrix:
     r"""
     Return a symbolic matrix with rational entries as a matrix over the rational numbers.
 
+    Matrices with floating-point entries are converted as well, for instance ``0.1`` becomes ``1/10``.
     Other matrices are returned unchanged.
-    Computations such as determinants are much faster over the rational numbers.
+    Computations over the rational numbers are exact,
+    and computations such as determinants are much faster than over the symbolic ring.
 
     EXAMPLES::
 
@@ -365,8 +367,10 @@ def rational_matrix_if_possible(matrix: Matrix) -> Matrix:
         Symbolic Ring
         sage: rational_matrix_if_possible(matrix([[1, 2]])).base_ring()
         Integer Ring
+        sage: rational_matrix_if_possible(matrix([[0.1, 2.5]]))
+        [1/10  5/2]
     """
-    if matrix.base_ring() is SR:
+    if not matrix.base_ring().is_exact():
         try:
             return matrix.change_ring(QQ)
         except (TypeError, ValueError):
@@ -383,6 +387,8 @@ def pivot_rows_over_field(matrix: Matrix) -> tuple[int, ...]:
     This is much faster than computing them with symbolic zero tests.
     If assumptions are made (see :func:`assume`),
     the symbolic computation is used since it takes them into account.
+    Other matrices are converted by :func:`rational_matrix_if_possible` first,
+    so floating-point entries are treated exactly.
 
     EXAMPLES::
 
@@ -392,6 +398,8 @@ def pivot_rows_over_field(matrix: Matrix) -> tuple[int, ...]:
         sage: M = matrix([[1, a], [1, c], [2, a + c]])
         sage: pivot_rows_over_field(M)
         (0, 1)
+        sage: pivot_rows_over_field(matrix([[0.1, 0.2], [0.3, 0.6]]))
+        (0,)
 
     With the assumption ``a == c``, the second row is a multiple of the first one::
 
@@ -407,7 +415,7 @@ def pivot_rows_over_field(matrix: Matrix) -> tuple[int, ...]:
             return matrix.change_ring(field).pivot_rows()
         except (TypeError, ValueError):
             pass
-    return matrix.pivot_rows()
+    return rational_matrix_if_possible(matrix).pivot_rows()
 
 
 def equal_entries_lists(length: int, indices: list[int]) -> list[list[int]]:

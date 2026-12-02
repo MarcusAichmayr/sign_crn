@@ -66,7 +66,7 @@ from elementary_vectors import circuit_kernel_matrix
 from sign_vectors import sign_vector
 
 from .conditions import ConditionsCRN, uniqueness_condition
-from .utility import non_negative_covectors_from_matrix, non_negative_vectors_from_matrix, pivot_rows_over_field
+from .utility import non_negative_covectors_from_matrix, non_negative_vectors_from_matrix, pivot_rows_over_field, rational_matrix_if_possible
 
 
 def species(names: str) -> Union[Complex, Tuple[Complex, ...]]:
@@ -761,6 +761,23 @@ class ReactionNetwork(SageObject):
         Return the kinetic-order matrix where the columns correspond to the reactions.
 
         Each column stands for a reaction, and each row stands for a species.
+
+        TESTS:
+
+        Decimal numbers are converted to rational numbers before computing,
+        so that the kinetic-order matrix and its rank are exact::
+
+            sage: from sign_crn import *
+            sage: species("A, B")
+            (A, B)
+            sage: rn = ReactionNetwork()
+            sage: rn.add_complexes([(0, A, 0.1 * A), (1, B, 0.3 * A + 0.4 * B), (2, A + B, 0 * A), (3, 2 * B, 0.2 * A + 0.4 * B)])
+            sage: rn.add_reactions([(0, 1), (2, 3)])
+            sage: rn.kinetic_order_matrix
+            [1/5 1/5]
+            [2/5 2/5]
+            sage: rn.deficiency_kinetic_order
+            1
         """
         return self._get("_kinetic_order_matrix").T
 
@@ -904,7 +921,9 @@ class ReactionNetwork(SageObject):
         self._kinetic_order_matrix_reduced = self._kinetic_order_matrix.matrix_from_rows(pivot_rows_over_field(self._kinetic_order_matrix))
 
     def _matrix_from_complexes(self, complexes: Dict[int, Complex]) -> Matrix:
-        return Matrix([complexes[v].get_coefficient(s) for s in self._species] for v in self.graph.vertices())
+        return rational_matrix_if_possible(
+            Matrix([complexes[v].get_coefficient(s) for s in self._species] for v in self.graph.vertices())
+        )
 
     def _compute_deficiencies(self) -> None:
         connected_components_number = self.graph.connected_components_number()
@@ -1110,6 +1129,12 @@ class ReactionNetwork(SageObject):
             sage: rn = ReactionNetwork()
             sage: rn.add_complexes([(1, 2 * X + Y, X + Y), (2, 2 * Y), (3, 3 * X + Y, 3/2 * X + Y), (4, 4 * X, 2 * X), (5, 3 * X + 2 * Y, 3/2 * X + 2 * Y), (6, 3 * X + 3 * Y, 3/2 * X + 3 * Y), (7, 2 * X + 4 * Y, X + 4 * Y)])
             sage: rn.add_reactions([(1, 2), (3, 4), (5, 6), (6, 7)])
+            sage: rn.has_exactly_one_equilibrium()
+            True
+
+        Decimal numbers are converted to rational numbers::
+
+            sage: rn.add_complex(3, 3 * X + Y, 1.5 * X + Y)
             sage: rn.has_exactly_one_equilibrium()
             True
 
