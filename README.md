@@ -6,7 +6,8 @@ SageMath package for (chemical) reaction networks using sign vector conditions
 
 ## License
 
-Distributed under the terms of the GNU General Public License (GPL, see the LICENSE file), either version 3 or (at your option) any later version
+Distributed under the terms of the GNU General Public License (GPL, see the
+LICENSE file), either version 3 or (at your option) any later version
 
 - http://www.gnu.org/licenses/
 
