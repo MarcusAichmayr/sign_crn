@@ -19,7 +19,9 @@ from sage.misc.mrange import cartesian_product_iterator
 from sage.modules.free_module_element import vector, zero_vector
 from sage.rings.integer_ring import ZZ
 from sage.rings.infinity import minus_infinity, Infinity
+from sage.rings.polynomial.polynomial_ring_constructor import PolynomialRing
 from sage.rings.rational_field import QQ
+from sage.symbolic.assumptions import assumptions
 from sage.symbolic.ring import SR
 
 from elementary_vectors import CircuitEnumerator
@@ -360,6 +362,42 @@ def rational_matrix_if_possible(matrix: Matrix) -> Matrix:
         except (TypeError, ValueError):
             pass
     return matrix
+
+
+def pivot_rows_over_field(matrix: Matrix) -> tuple[int, ...]:
+    r"""
+    Return the pivot rows of a matrix.
+
+    If the matrix is symbolic and its entries are rational functions with rational coefficients,
+    the pivot rows are computed over the field of rational functions in its variables.
+    This is much faster than computing them with symbolic zero tests.
+    If assumptions are made (see :func:`assume`),
+    the symbolic computation is used since it takes them into account.
+
+    EXAMPLES::
+
+        sage: from sign_crn.utility import pivot_rows_over_field
+        sage: var("a, c")
+        (a, c)
+        sage: M = matrix([[1, a], [1, c], [2, a + c]])
+        sage: pivot_rows_over_field(M)
+        (0, 1)
+
+    With the assumption ``a == c``, the second row is a multiple of the first one::
+
+        sage: assume(a == c)
+        sage: pivot_rows_over_field(M)
+        (0,)
+        sage: forget()
+    """
+    if matrix.base_ring() is SR and not assumptions():
+        variables = matrix.variables()
+        field = PolynomialRing(QQ, variables).fraction_field() if variables else QQ
+        try:
+            return matrix.change_ring(field).pivot_rows()
+        except (TypeError, ValueError):
+            pass
+    return matrix.pivot_rows()
 
 
 def equal_entries_lists(length: int, indices: list[int]) -> list[list[int]]:

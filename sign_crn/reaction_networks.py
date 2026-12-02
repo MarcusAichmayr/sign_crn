@@ -65,7 +65,7 @@ from elementary_vectors import circuit_kernel_matrix
 from sign_vectors import sign_vector
 
 from .conditions import ConditionsCRN, uniqueness_condition
-from .utility import non_negative_covectors_from_matrix, non_negative_vectors_from_matrix
+from .utility import non_negative_covectors_from_matrix, non_negative_vectors_from_matrix, pivot_rows_over_field
 
 
 def species(names: str) -> Union[Complex, Tuple[Complex, ...]]:
@@ -873,8 +873,8 @@ class ReactionNetwork(SageObject):
         self._stoichiometric_matrix = self.incidence_matrix().T * self._matrix_of_complexes_stoichiometric
         self._kinetic_order_matrix = self.incidence_matrix().T * self._matrix_of_complexes_kinetic_order
 
-        self._stoichiometric_matrix_reduced = self._stoichiometric_matrix.matrix_from_rows(self._stoichiometric_matrix.pivot_rows())
-        self._kinetic_order_matrix_reduced = self._kinetic_order_matrix.matrix_from_rows(self._kinetic_order_matrix.pivot_rows())
+        self._stoichiometric_matrix_reduced = self._stoichiometric_matrix.matrix_from_rows(pivot_rows_over_field(self._stoichiometric_matrix))
+        self._kinetic_order_matrix_reduced = self._kinetic_order_matrix.matrix_from_rows(pivot_rows_over_field(self._kinetic_order_matrix))
 
     def _matrix_from_complexes(self, complexes: Dict[int, Complex]) -> Matrix:
         return Matrix([complexes[v].get_coefficient(s) for s in self._species] for v in self.graph.vertices())

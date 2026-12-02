@@ -232,7 +232,8 @@ from .utility import (
     non_negative_cocircuits_from_matrix,
     equal_entries_lists,
     vector_from_sign_vector,
-    rational_matrix_if_possible
+    rational_matrix_if_possible,
+    pivot_rows_over_field
 )
 
 
@@ -785,8 +786,8 @@ class ConditionsCRN(SageObject):
         obj = ConditionsCRN()
         reduced_stoichiometric_matrix = rational_matrix_if_possible(reduced_stoichiometric_matrix)
         reduced_kinetic_order_matrix = rational_matrix_if_possible(reduced_kinetic_order_matrix)
-        obj._reduced_stoichiometric_matrix = reduced_stoichiometric_matrix.matrix_from_rows(reduced_stoichiometric_matrix.pivot_rows())
-        obj._reduced_kinetic_order_matrix = reduced_kinetic_order_matrix.matrix_from_rows(reduced_kinetic_order_matrix.pivot_rows())
+        obj._reduced_stoichiometric_matrix = reduced_stoichiometric_matrix.matrix_from_rows(pivot_rows_over_field(reduced_stoichiometric_matrix))
+        obj._reduced_kinetic_order_matrix = reduced_kinetic_order_matrix.matrix_from_rows(pivot_rows_over_field(reduced_kinetic_order_matrix))
         return obj
 
 
