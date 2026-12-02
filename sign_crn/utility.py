@@ -153,11 +153,11 @@ def non_negative_covectors_from_matrix(matrix: Matrix) -> set[SignVector]:
 
 def non_negative_vectors_from_matrix(matrix: Matrix) -> set[SignVector]:
     r"""
-    Compute all nonnegative covectors from a matrix.
+    Compute all nonnegative vectors from a matrix.
 
     OUTPUT:
 
-    Return a set of nonnegative covectors determined by the kernel of ``matrix``.
+    Return a set of nonnegative vectors determined by the kernel of ``matrix``.
 
     EXAMPLES::
 
@@ -430,14 +430,14 @@ def vector_from_sign_vector(data, sv: SignVector) -> vector:
 
     INPUT:
 
-    - ``data`` -- either a real matrix with ``n`` columns or a list of circuits of length ``n``
+    - ``data`` -- either a real matrix with ``n`` columns or a list or generator of cocircuits of length ``n``
     - ``sv`` -- a sign vector of length ``n``
 
     OUTPUT:
-    Return a conformal sum of circuits that lies in the given subspace.
+    Return a conformal sum of cocircuits that lies in the given subspace.
 
-    If ``data`` is a matrix, the circuits of this matrix are used for the result.
-    If ``data`` is a list of circuits, those are used.
+    If ``data`` is a matrix, the cocircuits of this matrix are used for the result.
+    If ``data`` is a list or a generator of cocircuits, those are used.
 
     .. NOTE::
 
@@ -477,7 +477,6 @@ def vector_from_sign_vector(data, sv: SignVector) -> vector:
         result = zero_vector(sv.length())
     else:
         evs_object = CircuitEnumerator(data)
-        # evs_object.set_combinations_dual(Combinations(upper.support(), evs_object.length - evs_object.rank + 1))
         evs = evs_object.cocircuit_generator()
         result = zero_vector(data.base_ring(), sv.length())
 
