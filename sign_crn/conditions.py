@@ -615,10 +615,7 @@ def nondegeneracy_condition(kernel_matrix1: Matrix, kernel_matrix2: Matrix, cert
                     ):
                         degenerate = True
                         if certify:
-                            certificate = vector_from_sign_vector(
-                                system._evs_generator(kernel=False),
-                                sv
-                            )
+                            certificate = vector_from_sign_vector(system.matrix.T, sv)
                         return
                     if certify:
                         covectors_certificate_support_condition.append(sv)
