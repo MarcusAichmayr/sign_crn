@@ -1100,11 +1100,33 @@ class ReactionNetwork(SageObject):
             sage: rn.remove_reaction(0, 1)
             sage: rn.has_exactly_one_equilibrium()
             False
+
+        TESTS:
+
+        Kinetic orders need not be integers.
+        Multiplying the kinetic orders of a species by a positive number does not change the result.
+        Here, those of ``X`` in the first example are halved::
+
+            sage: rn = ReactionNetwork()
+            sage: rn.add_complexes([(1, 2 * X + Y, X + Y), (2, 2 * Y), (3, 3 * X + Y, 3/2 * X + Y), (4, 4 * X, 2 * X), (5, 3 * X + 2 * Y, 3/2 * X + 2 * Y), (6, 3 * X + 3 * Y, 3/2 * X + 3 * Y), (7, 2 * X + 4 * Y, X + 4 * Y)])
+            sage: rn.add_reactions([(1, 2), (3, 4), (5, 6), (6, 7)])
+            sage: rn.has_exactly_one_equilibrium()
+            True
+
+        Parameters in the complexes are not supported::
+
+            sage: var("a")
+            a
+            sage: rn.add_complex(1, 2 * X + Y, a * X + Y)
+            sage: rn.has_exactly_one_equilibrium()
+            Traceback (most recent call last):
+            ...
+            ValueError: Method does not support parameters in the complexes.
         """
         self._update()
 
         def matrix_with_one_row(A):
-            return A.insert_row(0, vector([1] * A.ncols()))
+            return Matrix([[1] * A.ncols()] + A.rows())
 
         A = self._stoichiometric_matrix.T
         B = self._matrix_of_complexes_kinetic_order.T * self.source_matrix()
