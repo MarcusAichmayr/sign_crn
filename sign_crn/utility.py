@@ -528,7 +528,7 @@ def intervals_to_sign_vectors(intervals: Intervals) -> Iterator[SignVector]:
         []
     """
     list_of_signs = []
-    if intervals.is_empty():
+    if len(intervals) == 0 or intervals.is_empty():
         def empty():
             yield from ()
         return empty()
