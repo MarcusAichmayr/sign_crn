@@ -73,9 +73,19 @@ def non_negative_circuits_from_matrix(matrix: Matrix) -> set[SignVector]:
 
 
 def non_negative_covectors_from_cocircuits(cocircuits: set[SignVector], length: int) -> set[SignVector]:
-    r"""Compute all nonnegative covectors from a set of cocircuits."""
-    if not cocircuits:
-        raise ValueError("List of cocircuits is empty.")
+    r"""
+    Compute all nonnegative covectors from a set of cocircuits.
+
+    TESTS:
+
+    Without cocircuits, the zero sign vector is the only covector::
+
+        sage: from sign_crn.utility import non_negative_covectors_from_cocircuits, non_negative_vectors_from_matrix
+        sage: non_negative_covectors_from_cocircuits(set(), 3)
+        {(000)}
+        sage: non_negative_vectors_from_matrix(identity_matrix(2))
+        {(00)}
+    """
     output = {zero_sign_vector(length)}
     new_elements = {zero_sign_vector(length)}
     while new_elements:
