@@ -16,6 +16,10 @@ url: "https://pypi.org/project/sign-crn/"
 
 identifiers:
   - type: doi
+    value: 10.5281/zenodo.21323172
+    description: "All versions (concept DOI)"
+  - type: doi
     value: 10.5281/zenodo.24758030
+    description: "Version 2.6"
 
 license: "GPL-3.0-or-later"
