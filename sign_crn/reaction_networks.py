@@ -1067,6 +1067,24 @@ class ReactionNetwork(SageObject):
         r"""
         Check whether there is a unique positive CBE in every stoichiometric class,
         for all rate constants and for all small perturbations of the kinetic orders.
+
+        .. NOTE::
+
+            The network needs to be weakly reversible, and both deficiencies need to be zero.
+            Otherwise, a ``ValueError`` is raised.
+
+        TESTS::
+
+            sage: from sign_crn import *
+            sage: species("A, B")
+            (A, B)
+            sage: rn = ReactionNetwork()
+            sage: rn.add_complexes([(0, A), (1, B)])
+            sage: rn.add_reaction(0, 1)
+            sage: rn.has_robust_cbe()
+            Traceback (most recent call last):
+            ...
+            ValueError: The network is not weakly reversible. Ensure all components are strongly connected.
         """
         self._check_network_conditions()
         return self._conditions.closure_condition()
@@ -1096,7 +1114,22 @@ class ReactionNetwork(SageObject):
 
         .. NOTE::
 
+            The network needs to be weakly reversible, and both deficiencies need to be zero.
+            Otherwise, a ``ValueError`` is raised.
             This method does not support symbolic expressions (variables) in the complexes.
+
+        TESTS::
+
+            sage: from sign_crn import *
+            sage: species("A, B")
+            (A, B)
+            sage: rn = ReactionNetwork()
+            sage: rn.add_complexes([(0, A), (1, B), (2, A + B), (3, 2 * A)])
+            sage: rn.add_reactions([(0, 1), (1, 0), (2, 3), (3, 2)])
+            sage: rn.has_exactly_one_cbe()
+            Traceback (most recent call last):
+            ...
+            ValueError: Stoichiometric deficiency should be zero, but got 1. Ensure the network satisfies the deficiency-zero condition.
         """
         self._check_network_conditions()
         at_most_one = self.has_at_most_one_cbe()
