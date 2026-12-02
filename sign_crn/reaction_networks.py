@@ -206,6 +206,16 @@ class Complex(SageObject):
         Traceback (most recent call last):
         ...
         TypeError: Cannot add <class 'sage.rings.integer.Integer'> to species.
+        sage: 0 + A
+        A
+        sage: sum([A, B, 2 * A])
+        3*A + B
+        sage: 0 - A
+        -A
+        sage: 1 - A
+        Traceback (most recent call last):
+        ...
+        TypeError: Cannot add <class 'sage.rings.integer.Integer'> to species.
         sage: -A
         -A
         sage: (-a - 1) * A
@@ -282,8 +292,14 @@ class Complex(SageObject):
                 species_dict[key] = value
         return Complex(species_dict)
 
+    def __radd__(self, other) -> Complex:
+        return self + other
+
     def __sub__(self, other) -> Complex:
         return self + (-other)
+
+    def __rsub__(self, other) -> Complex:
+        return -self + other
 
     def __mul__(self, other) -> Complex:
         if isinstance(other, Complex):
