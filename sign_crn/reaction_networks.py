@@ -60,6 +60,7 @@ from sage.matrix.special import diagonal_matrix
 from sage.modules.free_module_element import vector
 from sage.misc.latex import latex
 from sage.misc.misc_c import prod
+from sage.symbolic.ring import SR
 
 from elementary_vectors import circuit_kernel_matrix
 from sign_vectors import sign_vector
@@ -798,14 +799,28 @@ class ReactionNetwork(SageObject):
         return self.incidence_matrix() * diagonal_matrix(self.rate_constants()) * self.source_matrix().T
 
     def ode_rhs(self) -> vector:
-        r"""Return the right hand side of the ordinary differential equation of this reaction network."""
+        r"""
+        Return the right hand side of the ordinary differential equation of this reaction network.
+
+        TESTS:
+
+        Networks without species::
+
+            sage: from sign_crn import *
+            sage: rn = ReactionNetwork()
+            sage: rn.add_reactions([(0, 1), (1, 0)])
+            sage: rn.ode_rhs()
+            ()
+            sage: ReactionNetwork().ode_rhs()
+            ()
+        """
         self._update()
-        x = vector(var(f"x_{s}", latex_name=f"x_{{{s}}}") for s in self.species)
+        x = vector(SR, [var(f"x_{s}", latex_name=f"x_{{{s}}}") for s in self.species])
         return (
-            self._matrix_of_complexes_stoichiometric.T * self.laplacian_matrix() * vector(
+            self._matrix_of_complexes_stoichiometric.T * self.laplacian_matrix() * vector(SR, [
                 prod(xi ** yi for xi, yi in zip(x, y))
                 for y in self._matrix_of_complexes_kinetic_order.rows()
-            )
+            ])
         )
 
     def rate_constants(self) -> Tuple[var, ...]:
