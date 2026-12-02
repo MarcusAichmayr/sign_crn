@@ -1149,12 +1149,30 @@ class ReactionNetwork(SageObject):
             Traceback (most recent call last):
             ...
             ValueError: Stoichiometric deficiency should be zero, but got 1. Ensure the network satisfies the deficiency-zero condition.
+
+        Parameters are rejected even if the uniqueness condition does not depend on them::
+
+            sage: species("X, Y, Z")
+            (X, Y, Z)
+            sage: var("a")
+            a
+            sage: rn = ReactionNetwork()
+            sage: rn.add_complexes([(0, 2 * X + 2 * Z, X + Y + Z), (1, X + 2 * Z, 2 * X + a * Y)])
+            sage: rn.add_reactions([(0, 1), (1, 0)])
+            sage: rn.has_at_most_one_cbe()
+            True
+            sage: rn.has_exactly_one_cbe()
+            Traceback (most recent call last):
+            ...
+            ValueError: Method does not support parameters in the complexes.
         """
         self._check_network_conditions()
-        at_most_one = self.has_at_most_one_cbe()
-        if at_most_one not in [True, False]:
+        if any(
+            matrix.base_ring() is SR and matrix.variables()
+            for matrix in (self._stoichiometric_matrix, self._kinetic_order_matrix)
+        ):
             raise ValueError("Method does not support parameters in the complexes.")
-        return at_most_one and self._face_condition() and self._are_subspaces_nondegenerate()
+        return self.has_at_most_one_cbe() and self._face_condition() and self._are_subspaces_nondegenerate()
 
     def has_exactly_one_equilibrium(self) -> bool:
         r"""
