@@ -252,7 +252,8 @@ def closure_condition(matrix1: Matrix, matrix2: Matrix) -> bool | list[set]:
     .. NOTE::
 
         The matrices need to have maximal rank and the same dimensions.
-        Otherwise, a ``ValueError`` is raised.
+        A ``ValueError`` is raised if the dimensions differ.
+        The rank is not checked.
 
     TESTS:
 
@@ -268,7 +269,16 @@ def closure_condition(matrix1: Matrix, matrix2: Matrix) -> bool | list[set]:
         True
         sage: closure_condition(matrix([[1, 1]]), matrix([[0, 1]]))
         False
+
+    The matrices need to have the same dimensions::
+
+        sage: closure_condition(matrix([[1, 0, 1]]), matrix([[1, 0, 1, 1]]))
+        Traceback (most recent call last):
+        ...
+        ValueError: The matrices need to have the same dimensions, but got (1, 3) and (1, 4).
     """
+    if matrix1.dimensions() != matrix2.dimensions():
+        raise ValueError(f"The matrices need to have the same dimensions, but got {matrix1.dimensions()} and {matrix2.dimensions()}.")
     matrix1 = rational_matrix_if_possible(matrix1)
     matrix2 = rational_matrix_if_possible(matrix2)
     positive_found = False
@@ -342,7 +352,8 @@ def uniqueness_condition(matrix1: Matrix, matrix2: Matrix) -> bool | list[set]:
     .. NOTE::
 
         The matrices need to have maximal rank and the same dimensions.
-        Otherwise, a ``ValueError`` is raised.
+        A ``ValueError`` is raised if the dimensions differ.
+        The rank is not checked.
 
     TESTS::
 
@@ -369,7 +380,13 @@ def uniqueness_condition(matrix1: Matrix, matrix2: Matrix) -> bool | list[set]:
         [{(a - 1)*a >= 0, a*b >= 0}, {(a - 1)*a <= 0, a*b <= 0}]
         sage: len(_), len(_[0])
         (2, 2)
+        sage: uniqueness_condition(matrix([[1, 0, 1]]), matrix([[1, 0, 1], [0, 1, 0]]))
+        Traceback (most recent call last):
+        ...
+        ValueError: The matrices need to have the same dimensions, but got (1, 3) and (2, 3).
     """
+    if matrix1.dimensions() != matrix2.dimensions():
+        raise ValueError(f"The matrices need to have the same dimensions, but got {matrix1.dimensions()} and {matrix2.dimensions()}.")
     matrix1 = rational_matrix_if_possible(matrix1)
     matrix2 = rational_matrix_if_possible(matrix2)
     positive_product_found = False
