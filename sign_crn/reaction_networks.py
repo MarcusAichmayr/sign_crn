@@ -51,6 +51,7 @@ from __future__ import annotations
 import inspect
 
 from copy import copy
+from keyword import iskeyword
 from typing import NamedTuple, Tuple, List, Dict, Union
 from sage.calculus.var import var
 from sage.graphs.digraph import DiGraph
@@ -75,6 +76,7 @@ def species(names: str) -> Union[Complex, Tuple[Complex, ...]]:
 
     The string can contain species names separated by commas or spaces.
     The function defines each species globally, similar to :func:`var`.
+    Therefore, each name must be a valid Python identifier.
 
     See :class:`Complex` for operations and more details.
 
@@ -102,6 +104,17 @@ def species(names: str) -> Union[Complex, Tuple[Complex, ...]]:
         H_2
         sage: B
         O_2
+
+    TESTS::
+
+        sage: species("Na+")
+        Traceback (most recent call last):
+        ...
+        ValueError: The name "Na+" is not a valid Python identifier.
+        sage: species("A, lambda")
+        Traceback (most recent call last):
+        ...
+        ValueError: The name "lambda" is not a valid Python identifier.
     """
     names = names.strip()
     if "," in names:
@@ -110,6 +123,10 @@ def species(names: str) -> Union[Complex, Tuple[Complex, ...]]:
         names_list = [s.strip() for s in names.split()]
     else:
         names_list = [names] if names else []
+
+    for name in names_list:
+        if not name.isidentifier() or iskeyword(name):
+            raise ValueError(f'The name "{name}" is not a valid Python identifier.')
 
     caller_globals = inspect.currentframe().f_back.f_globals
 
