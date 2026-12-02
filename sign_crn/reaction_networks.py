@@ -349,9 +349,18 @@ class Complex(SageObject):
             sage: complex2 = a * A
             sage: complex1 == complex2(a=1)
             True
+
+        As for addition, ``0`` stands for the zero complex::
+
+            sage: A - A == 0
+            True
+            sage: A == 0
+            False
         """
         if isinstance(other, Complex):
             return self.species_dict == other.species_dict
+        if other == 0:
+            return not self.species_dict
         return False
 
     def _repr_(self) -> str:
