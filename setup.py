@@ -9,7 +9,7 @@ def readfile(filename):
 
 setup(
     name="sign_crn",
-    version="2.5",
+    version="2.6",
     description="SageMath package for (chemical) reaction networks using sign vector conditions",
     long_description=readfile("README.md"),
     long_description_content_type="text/markdown",
@@ -35,7 +35,7 @@ setup(
     ],
     packages=["sign_crn"],
     python_requires=">=3.10",
-    install_requires=["elementary_vectors>=2.4", "sign_vectors>=1.4", "certlin>=1.4"],
+    install_requires=["elementary_vectors>=2.5", "sign_vectors>=1.5", "certlin>=1.5"],
     extras_require={
         "passagemath": [
             "passagemath-symbolics",
