@@ -1015,10 +1015,18 @@ class ReactionNetwork(SageObject):
             Graphics object consisting of 6 graphics primitives
             sage: rn.plot(vertex_colors={"lightblue": [0], "lightgreen": [1]})
             Graphics object consisting of 6 graphics primitives
+
+        TESTS:
+
+        Plotting does not change the graph of the network::
+
+            sage: rn.plot(edge_labels=True)
+            Graphics object consisting of 8 graphics primitives
+            sage: rn.graph.edges()
+            [(0, 1, None), (1, 0, None)]
         """
-        if edge_labels:
-            self._update_edge_labels()
-        return self.graph.plot(
+        graph = self._graph_with_rate_constants() if edge_labels else self.graph
+        return graph.plot(
             vertex_labels={i: self._vertex_label(i, show_kinetic_order=kinetic_orders) for i in self.graph.vertices()},
             layout=layout,
             edge_labels=edge_labels,
@@ -1028,11 +1036,13 @@ class ReactionNetwork(SageObject):
             **kwargs
         )
 
-    def _update_edge_labels(self) -> None:
+    def _graph_with_rate_constants(self) -> DiGraph:
+        graph = self.graph.copy()
         for edge in self.reactions:
             # plot does not use latex representation for edge labels
             # f-string would mess up braces
-            self.graph.set_edge_label(*edge, "$" + latex(self._rate_constant(*edge)) + "$")
+            graph.set_edge_label(*edge, "$" + latex(self._rate_constant(*edge)) + "$")
+        return graph
 
     def _vertex_label(self, i: int, show_kinetic_order: bool = False) -> str:
         if not show_kinetic_order or self.complexes_stoichiometric[i] == self.complexes_kinetic_order[i]:
