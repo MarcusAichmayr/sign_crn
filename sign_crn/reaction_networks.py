@@ -1063,7 +1063,7 @@ class ReactionNetwork(SageObject):
         if not self.is_weakly_reversible():
             raise ValueError("The network is not weakly reversible. Ensure all components are strongly connected.")
 
-    def has_robust_cbe(self) -> bool:
+    def has_robust_cbe(self) -> bool | list[set]:
         r"""
         Check whether there is a unique positive CBE in every stoichiometric class,
         for all rate constants and for all small perturbations of the kinetic orders.
@@ -1089,7 +1089,7 @@ class ReactionNetwork(SageObject):
         self._check_network_conditions()
         return self._conditions.closure_condition()
 
-    def has_at_most_one_cbe(self) -> bool:
+    def has_at_most_one_cbe(self) -> bool | list[set]:
         r"""
         Check whether there is at most one positive CBE in every stoichiometric class
         and for all rate constants.

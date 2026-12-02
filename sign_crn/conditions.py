@@ -494,7 +494,7 @@ def face_condition(kernel_matrix1: Matrix, kernel_matrix2: Matrix) -> bool:
     return True
 
 
-def nondegeneracy_condition(kernel_matrix1: Matrix, kernel_matrix2: Matrix, certify: bool = False) -> bool:
+def nondegeneracy_condition(kernel_matrix1: Matrix, kernel_matrix2: Matrix, certify: bool = False) -> bool | tuple:
     r"""
     Nondegeneracy condition.
 
@@ -768,7 +768,7 @@ class ConditionsCRN(SageObject):
         """
         return face_condition(self.stoichiometric_kernel_matrix, self.kinetic_order_kernel_matrix)
 
-    def nondegeneracy_condition(self, certify: bool = False) -> bool:
+    def nondegeneracy_condition(self, certify: bool = False) -> bool | tuple:
         r"""
         Nondegeneracy condition.
 
